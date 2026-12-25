@@ -17,8 +17,8 @@ def add_expenses():
     
 
 def show_expenses():
-    for i in expenses:
-         print(i["amount"], "|", i["category"], "|", i["Note"])
+    for number, i in enumerate(expenses, start=1):
+        print(number,".", i["category"], "- Rs", i["amount"],"(",i["Note"],")")
 
 
 def total_expenses():
@@ -26,6 +26,17 @@ def total_expenses():
     for i in expenses:
         total = total + float(i["amount"])
     print("Total =",total,"\n")
+
+
+def delete_expenses():
+   show_expenses()
+   num=input("Enter a number to delete")
+   if num.isdigit() and 1<=int(num)<=len(expenses) :
+       expenses.pop(int(num)-1)
+       print(int(num),"no. is deleted")
+
+   else:
+       print("Invalid number")
 
 while True:
     print("|------------EXPENSE TRACKER------------|")
@@ -41,6 +52,9 @@ while True:
 
     elif choice == "3":
         total_expenses()
+
+    elif choice == "4":
+        delete_expenses()
 
     elif choice == "5":
         break
