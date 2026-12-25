@@ -1,7 +1,11 @@
 expenses=[]
 
 def add_expenses():
-    a=input("Enter a amount:")
+    try:
+        a=float(input("Enter a amount:"))
+    except ValueError:
+        print("Please type a number")
+        return
     c=input("Enter a category:")
     n=input("Note:")
     d={
@@ -21,11 +25,13 @@ def total_expenses():
     total=0
     for i in expenses:
         total = total + float(i["amount"])
-    print("Total =",total)
+    print("Total =",total,"\n")
 
 while True:
-    print("1.Add expenses","\t2.Show expenses","\t3. Total expenses","\t5.Exit")
-    choice=input("Enter a choice: ")
+    print("|------------EXPENSE TRACKER------------|")
+    print("|1.Add expenses\t","\t2.Show expenses |")
+    print("|3. Total expenses\t","\t5.Exit  |")
+    choice=input("\nEnter a choice: ")
 
     if choice == "1":
         add_expenses()
