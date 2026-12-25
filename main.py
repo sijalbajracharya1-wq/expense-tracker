@@ -14,10 +14,17 @@ def add_expenses():
 
 def show_expenses():
     for i in expenses:
-        print(i)
+         print(i["amount"], "|", i["category"], "|", i["Note"])
+
+
+def total_expenses():
+    total=0
+    for i in expenses:
+        total = total + float(i["amount"])
+    print("Total =",total)
 
 while True:
-    print("1.Add expenses","\t2.Show expenses")
+    print("1.Add expenses","\t2.Show expenses","\t3. Total expenses","\t5.Exit")
     choice=input("Enter a choice: ")
 
     if choice == "1":
@@ -26,7 +33,12 @@ while True:
     elif choice == "2":
         show_expenses()
 
-    else:
+    elif choice == "3":
+        total_expenses()
+
+    elif choice == "5":
         break
+    else:
+        print("Invalid choice")
     
 
